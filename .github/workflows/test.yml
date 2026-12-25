@@ -38,17 +38,17 @@ jobs:
       matrix:
         include:
           # Ubuntu: every supported version.
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             python-version: "3.9"
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             python-version: "3.10"
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             python-version: "3.11"
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             python-version: "3.12"
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             python-version: "3.13"
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             python-version: "3.14"
           # Windows/macOS: the supported edges only.
           - os: windows-latest
@@ -81,7 +81,7 @@ jobs:
   # docstring (pyright --verifytypes).
   types:
     name: Types (pyright, py${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -110,7 +110,7 @@ jobs:
   # releases, so a floor that no longer works would otherwise go unnoticed.
   floors:
     name: Test at the declared dependency floors
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
         with:
@@ -150,7 +150,7 @@ jobs:
   # run.
   coverage:
     name: Coverage report (not a gate)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7
@@ -170,7 +170,7 @@ jobs:
 
   format:
     name: Format (black)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
         with:
@@ -190,7 +190,7 @@ jobs:
   # shows up here first, not on a release.
   docs:
     name: Docs build (strict, no deploy)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
         with:
@@ -215,7 +215,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-24.04, windows-latest, macos-latest]
     defaults:
       run:
         shell: bash
@@ -260,7 +260,7 @@ jobs:
   benchmark:
     name: Benchmark (py${{ matrix.python-version }})
     if: ${{ inputs.benchmark || startsWith(github.ref, 'refs/tags/ci-bench-') }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
