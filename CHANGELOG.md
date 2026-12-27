@@ -6,6 +6,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- A YAML file nested past 1000 levels is reported as `nested too deeply` with
+  PyYAML 6.0.4 and later too, whose own message took its place.
+
 ## [0.1.2] - 2026-10-21
 
 ### Changed

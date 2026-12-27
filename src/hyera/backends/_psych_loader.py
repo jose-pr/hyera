@@ -353,6 +353,8 @@ def _yaml_problem(exc) -> str:
     is the context mark when present, else the problem mark, both 1-based.
     """
     if isinstance(exc, yaml.MarkedYAMLError):
+        if exc.problem == _LIBYAML_TOO_DEEP:
+            return _TOO_DEEP
         parts = [p for p in (exc.problem, exc.context) if p]
         text = " ".join(parts)
         mark = exc.context_mark or exc.problem_mark
@@ -375,6 +377,9 @@ def _yaml_problem(exc) -> str:
 #: itself gives up near 10000 levels.
 _MAX_NESTING = 500
 _TOO_DEEP = "nested too deeply (more than {} levels)".format(_MAX_NESTING)
+#: libyaml's scanner has a limit of its own from PyYAML 6.0.4 on, above this
+#: one, and can meet it before the first event is read.
+_LIBYAML_TOO_DEEP = "exceeded maximum nesting depth"
 
 _DEPTH_STEP = {
     yaml.events.SequenceStartEvent: 1,
