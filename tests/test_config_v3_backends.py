@@ -5,6 +5,7 @@ import copy
 import io
 
 import pytest
+import yaml
 from pathapi import Path
 
 from hyera import Backend, ConfigError, Hiera, Scope
@@ -221,34 +222,18 @@ def test_v3_eyaml_backend_options_reach_the_built_level(make_tree, monkeypatch):
     # a real HieraLevel through _v3_levels: per-backend options (all but `datadir`)
     # must be threaded onto the level's conf.
     pytest.importorskip("cryptography")
-    key_path = (
-        Path(__file__).resolve().parent
-        / "conformance"
-        / "cases"
-        / "backend-eyaml-pkcs7"
-        / "keys"
-        / "private_key.pkcs7.pem"
-    ).as_posix()
+    from eyaml_support import FIXTURE, PRIVATE_KEY_PATH
+
+    secrets = (FIXTURE / "data" / "secrets.eyaml").read_text(encoding="utf-8")
+    token = yaml.safe_load(secrets)["secret"]
+    key_path = Path(PRIVATE_KEY_PATH).as_posix()
     root = make_tree(
         "backends: [eyaml]\n"
         "hierarchy: [common]\n"
         "eyaml:\n"
         "  datadir: data\n"
         "  pkcs7_private_key: {}\n".format(key_path),
-        files={
-            "data/common.eyaml": (
-                "plain: ENC[PKCS7,MIIBiQYJKoZIhvcNAQcDoIIBejCCAXYCAQAxggEhMIIB"
-                "HQIBADAFMAACAQAwDQYJKoZIhvcNAQEBBQAEggEAUxMeECBRt6S3CUuSBrPq"
-                "gJMeVmfTz32pZZDYxT8STIJH/fcJwH8dXBtJXO1+cORUStymhaSFRBon4s2C"
-                "U1ivZh/Y7FPGELpv0DgO7p6FbjrBj3KTGRBoLPwLvF7c7g1mKIX+wVfqY5J6"
-                "CeNPazoZ7OdymtpIOVtVk6iM+DNoFJiJ1ExiflNj/evx/7LL4p8DxEUn7SBx"
-                "4GzVe1Tbixh1HXPOucWZf2gS9Q6oF5AonmesYV81tK7ZVnMWq0L6ofDEw7rn"
-                "V4WwOg3jvbZqUVTfW7VmWCNH/WRc9H0q8ALF6iFyLcVzgGR9FzkY6pwuA09D"
-                "gIz9K4nALPOkMbDPwz4GADBMBgkqhkiG9w0BBwEwHQYJYIZIAWUDBAEqBBCW"
-                "vJ27L0KBIZxF4C0PAWFbgCC+x0smWw5EliuxtFyWGVFTSqtZZV/Ew3zhxy8I"
-                "3B1r0Q==]\n"
-            )
-        },
+        files={"data/common.eyaml": "plain: {}\n".format(token)},
         raw=True,
     )
     # A v3 level's relative `datadir` follows the process cwd at construction, never

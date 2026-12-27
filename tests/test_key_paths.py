@@ -234,9 +234,11 @@ def _tuple_candidates(golden):
 def test_tuple_path_matches_conformance_goldens():
     golden = _conformance_module("_golden")
     ours = _conformance_module("_ours")
+    fixtures = _conformance_module("_fixture_files")
     seen = 0
     for case_dir, case, query, path in _tuple_candidates(golden):
         golden_data = golden.read_golden(case_dir)
+        case_dir = fixtures.materialize_case(case_dir)
         golden_result = golden_data["results"][golden.query_id(query)]
         want = ours.expected(query, golden_result)
 

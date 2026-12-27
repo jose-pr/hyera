@@ -11,6 +11,7 @@ import pytest
 pytest.importorskip("duho")
 
 import _golden
+from _fixture_files import materialize_case
 from _golden import case_dirs, load_case, missing_requirements, query_id, read_golden
 from _ours import (
     CLI_CHANNEL_DIVERGENCE,
@@ -54,6 +55,7 @@ def _cli_params():
 @pytest.mark.parametrize("case_dir,case,query", list(_cli_params()))
 def test_cli_matches_puppet(case_dir, case, query):
     golden = read_golden(case_dir)
+    case_dir = materialize_case(case_dir)
     golden_result = golden["results"][query_id(query)]
     want = expected(query, golden_result)
 

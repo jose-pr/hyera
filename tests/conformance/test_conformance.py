@@ -12,6 +12,7 @@ import sys
 import pytest
 
 import hyera
+from _fixture_files import materialize_case
 from _golden import (
     RUNTIME_PREDICATES,
     case_dirs,
@@ -93,6 +94,7 @@ def _api_params():
 @pytest.mark.parametrize("case_dir,case,query", list(_api_params()))
 def test_api_matches_puppet(case_dir, case, query):
     golden = read_golden(case_dir)
+    case_dir = materialize_case(case_dir)
     golden_result = golden["results"][query_id(query)]
     want = expected(query, golden_result)
     if "expression" in query:

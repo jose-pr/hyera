@@ -282,7 +282,7 @@ def _expression_digest_files() -> "list[Path]":
 
 
 def input_digest(case_dir: Path) -> str:
-    """sha256 over everything Puppet saw when a case was recorded.
+    """sha256 over the committed inputs a case was recorded from.
 
     That is DEFAULT_PUPPET_ARGS, NODE, the case's own ``puppet_args``, the
     PUPPET_FIELDS of every query, and every file in the case dir except

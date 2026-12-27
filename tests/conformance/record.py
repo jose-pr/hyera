@@ -17,6 +17,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from _fixture_files import materialize_case
 from _golden import (
     CASES,
     DEFAULT_PUPPET_ARGS,
@@ -345,10 +346,11 @@ def record_case(
         raise SystemExit(
             "{}: duplicate query ids {}".format(case_dir.name, sorted(dupes))
         )
+    runnable = materialize_case(case_dir)
     with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
         results = list(
             pool.map(
-                lambda q: record_query(runner, case_dir, case, q, root, identities),
+                lambda q: record_query(runner, runnable, case, q, root, identities),
                 queries,
             )
         )

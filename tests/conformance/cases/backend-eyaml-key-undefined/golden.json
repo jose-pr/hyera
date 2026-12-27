@@ -11,7 +11,7 @@
     "psych": "5.3.1"
   },
   "node": "golden.example.com",
-  "inputs_sha256": "6fc2d06ba95d3cccfded72ba1957fcdb04c3cceb532b8615d0a0ff712d9d1252",
+  "inputs_sha256": "ccb85cca9cc486e8286efe21f8cb3fd17a05a62d8e637d0608ef642b989db674",
   "results": {
     "secret": {
       "argv": [

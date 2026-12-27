@@ -7,6 +7,7 @@ import io
 from pathlib import Path
 
 import pytest
+import yaml
 
 from hyera import ConfigError, Hiera, Scope
 
@@ -621,14 +622,11 @@ def test_lookup_key_entry_does_not_inherit_data_hash(make_tree):
     # and read its file as plain YAML -- with real eyaml data, that would
     # return ciphertext as the value instead of the decrypted plaintext.
     pytest.importorskip("cryptography")
-    key_path = str(
-        Path(__file__).resolve().parent
-        / "conformance"
-        / "cases"
-        / "backend-eyaml-pkcs7"
-        / "keys"
-        / "private_key.pkcs7.pem"
-    )
+    from eyaml_support import FIXTURE, PRIVATE_KEY_PATH
+
+    secrets = (FIXTURE / "data" / "secrets.eyaml").read_text(encoding="utf-8")
+    token = yaml.safe_load(secrets)["secret"]
+    key_path = PRIVATE_KEY_PATH
     root = make_tree(
         {
             "defaults": {"data_hash": "yaml_data"},
@@ -641,20 +639,7 @@ def test_lookup_key_entry_does_not_inherit_data_hash(make_tree):
                 }
             ],
         },
-        files={
-            "data/secret.eyaml": (
-                "plain: ENC[PKCS7,MIIBiQYJKoZIhvcNAQcDoIIBejCCAXYCAQAxggEhMIIB"
-                "HQIBADAFMAACAQAwDQYJKoZIhvcNAQEBBQAEggEAUxMeECBRt6S3CUuSBrPq"
-                "gJMeVmfTz32pZZDYxT8STIJH/fcJwH8dXBtJXO1+cORUStymhaSFRBon4s2C"
-                "U1ivZh/Y7FPGELpv0DgO7p6FbjrBj3KTGRBoLPwLvF7c7g1mKIX+wVfqY5J6"
-                "CeNPazoZ7OdymtpIOVtVk6iM+DNoFJiJ1ExiflNj/evx/7LL4p8DxEUn7SBx"
-                "4GzVe1Tbixh1HXPOucWZf2gS9Q6oF5AonmesYV81tK7ZVnMWq0L6ofDEw7rn"
-                "V4WwOg3jvbZqUVTfW7VmWCNH/WRc9H0q8ALF6iFyLcVzgGR9FzkY6pwuA09D"
-                "gIz9K4nALPOkMbDPwz4GADBMBgkqhkiG9w0BBwEwHQYJYIZIAWUDBAEqBBCW"
-                "vJ27L0KBIZxF4C0PAWFbgCC+x0smWw5EliuxtFyWGVFTSqtZZV/Ew3zhxy8I"
-                "3B1r0Q==]\n"
-            )
-        },
+        files={"data/secret.eyaml": "plain: {}\n".format(token)},
     )
 
     h = Hiera(str(root / "hiera.yaml"), scope=Scope(facts={"os": {"family": "RedHat"}}))

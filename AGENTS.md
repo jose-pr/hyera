@@ -119,6 +119,7 @@ tests/
 └── conformance/
     ├── _golden.py             # golden schema/digest/lint (no hyera import)
     ├── _ours.py                 # the only module that calls into hyera's API/CLI
+    ├── _fixture_files.py         # builds the generated case inputs (eyaml keys and ciphertext, UTF-16/Latin-1 bytes)
     ├── record.py                 # recorder (dev-only, needs real Puppet)
     ├── test_conformance.py        # replay: the API/library channel
     ├── test_conformance_cli.py     # replay: the CLI channel
