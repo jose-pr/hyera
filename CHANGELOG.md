@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-29
+
 ### Fixed
 
 - A YAML file nested past 1000 levels is reported as `nested too deeply` with
@@ -1334,7 +1336,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and fixed while widening the default's own capability, which makes the
   backstop's guarantee matter more, not less.
 
-[Unreleased]: https://github.com/jose-pr/hyera/compare/v0.1.2...main
+[Unreleased]: https://github.com/jose-pr/hyera/compare/v0.1.3...main
+[0.1.3]: https://github.com/jose-pr/hyera/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/jose-pr/hyera/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/jose-pr/hyera/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/jose-pr/hyera/compare/v0.0.0...v0.1.0
